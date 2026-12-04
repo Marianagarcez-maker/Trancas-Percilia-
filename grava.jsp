@@ -1,11 +1,12 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.sql.*" %>
 <%
-    // ===== CONFIGURAÇÃO DO BANCO (ajuste usuário e senha do seu MySQL) =====
+    // ===== CONFIGURAÇÃO DO BANCO =====
+    // Usuário criado pelo script banco/banco.sql (só tem acesso a este banco)
     String url     = "jdbc:mysql://localhost:3306/trancas_percilia?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo&characterEncoding=UTF-8";
-    String usuario = "root";
-    String senha   = "SUA_SENHA_AQUI";
-    // =======================================================================
+    String usuario = "trancas";
+    String senha   = "trancas123";
+    // ==================================
 
     request.setCharacterEncoding("UTF-8");
 

@@ -18,5 +18,12 @@ CREATE TABLE IF NOT EXISTS interesses (
     data_envio  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Usuário que o site (grava.jsp) usa para gravar. Ele só pode mexer neste banco.
+CREATE USER IF NOT EXISTS 'trancas'@'localhost' IDENTIFIED BY 'trancas123';
+CREATE USER IF NOT EXISTS 'trancas'@'127.0.0.1' IDENTIFIED BY 'trancas123';
+GRANT SELECT, INSERT ON trancas_percilia.* TO 'trancas'@'localhost';
+GRANT SELECT, INSERT ON trancas_percilia.* TO 'trancas'@'127.0.0.1';
+FLUSH PRIVILEGES;
+
 -- Para ver o que foi enviado:
 --   SELECT * FROM interesses ORDER BY data_envio DESC;

@@ -11,8 +11,8 @@ No MySQL Workbench, abra e execute `banco/banco.sql`, ou pela linha de comando:
 mysql -u root -p < banco/banco.sql
 ```
 
-### 2. Configurar a senha
-Abra `grava.jsp` e troque `usuario` e `senha` (no topo do arquivo) pelos dados do seu MySQL.
+### 2. Usuário do banco
+O script já cria o usuário `trancas` (senha `trancas123`), que é o que o `grava.jsp` usa. Não precisa mexer em nada.
 
 ### 3. Rodar no Tomcat
 1. Baixe o driver **MySQL Connector/J** (`mysql-connector-j-x.x.x.jar`) em https://dev.mysql.com/downloads/connector/j/
