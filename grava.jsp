@@ -2,10 +2,23 @@
 <%@ page import="java.sql.*" %>
 <%
     // ===== CONFIGURAÇÃO DO BANCO =====
-    // Usuário criado pelo script banco/banco.sql (só tem acesso a este banco)
-    String url     = "jdbc:mysql://localhost:3306/trancas_percilia?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo&characterEncoding=UTF-8";
-    String usuario = "trancas";
-    String senha   = "trancas123";
+    // No seu computador: usa o MySQL local, com o usuário criado pelo banco/banco.sql.
+    // Na internet (Render): usa as variáveis DB_HOST, DB_PORT, DB_NAME, DB_USER e DB_PASS
+    // configuradas no painel do Render, apontando para o MySQL da Aiven.
+    String url, usuario, senha;
+    String dbHost = System.getenv("DB_HOST");
+    if (dbHost != null && !dbHost.trim().isEmpty()) {
+        String dbPort = System.getenv("DB_PORT") != null ? System.getenv("DB_PORT").trim() : "3306";
+        String dbName = System.getenv("DB_NAME") != null ? System.getenv("DB_NAME").trim() : "defaultdb";
+        url     = "jdbc:mysql://" + dbHost.trim() + ":" + dbPort + "/" + dbName
+                + "?sslMode=REQUIRED&serverTimezone=America/Sao_Paulo&characterEncoding=UTF-8";
+        usuario = System.getenv("DB_USER") != null ? System.getenv("DB_USER").trim() : "";
+        senha   = System.getenv("DB_PASS") != null ? System.getenv("DB_PASS").trim() : "";
+    } else {
+        url     = "jdbc:mysql://localhost:3306/trancas_percilia?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo&characterEncoding=UTF-8";
+        usuario = "trancas";
+        senha   = "trancas123";
+    }
     // ==================================
 
     request.setCharacterEncoding("UTF-8");
@@ -48,15 +61,28 @@
     if (erro == null) {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            try (Connection con = DriverManager.getConnection(url, usuario, senha);
-                 PreparedStatement ps = con.prepareStatement(
+            try (Connection con = DriverManager.getConnection(url, usuario, senha)) {
+                // Cria a tabela se ainda não existir (útil no banco novo da internet)
+                if (dbHost != null && !dbHost.trim().isEmpty()) {
+                    try (Statement st = con.createStatement()) {
+                        st.execute("CREATE TABLE IF NOT EXISTS interesses ("
+                            + "id INT AUTO_INCREMENT PRIMARY KEY, "
+                            + "nome VARCHAR(100) NOT NULL, "
+                            + "telefone VARCHAR(20) NOT NULL, "
+                            + "modelo VARCHAR(50) NOT NULL, "
+                            + "obs VARCHAR(500), "
+                            + "data_envio DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP)");
+                    }
+                }
+                try (PreparedStatement ps = con.prepareStatement(
                      "INSERT INTO interesses (nome, telefone, modelo, obs) VALUES (?, ?, ?, ?)")) {
-                ps.setString(1, nome);
-                ps.setString(2, telefone);
-                ps.setString(3, modelo);
-                ps.setString(4, obs.isEmpty() ? null : obs);
-                ps.executeUpdate();
-                gravou = true;
+                    ps.setString(1, nome);
+                    ps.setString(2, telefone);
+                    ps.setString(3, modelo);
+                    ps.setString(4, obs.isEmpty() ? null : obs);
+                    ps.executeUpdate();
+                    gravou = true;
+                }
             }
         } catch (Exception e) {
             application.log("Erro ao gravar interesse", e);

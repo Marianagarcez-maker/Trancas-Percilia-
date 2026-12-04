@@ -33,3 +33,22 @@ O script já cria o usuário `trancas` (senha `trancas123`), que é o que o `gra
 ```sql
 SELECT * FROM trancas_percilia.interesses ORDER BY data_envio DESC;
 ```
+
+## Publicar na internet (Render + Aiven)
+
+O mesmo projeto roda na internet sem mudar código:
+
+- **Aiven** (plano Free): hospeda o MySQL. A tabela `interesses` é criada sozinha no primeiro envio do formulário.
+- **Render** (plano Free): roda o Tomcat usando o `Dockerfile` do projeto.
+
+No Render, em **Environment**, cadastre as variáveis com os dados da Aiven:
+
+| Variável  | Valor (da página do serviço na Aiven) |
+|-----------|----------------------------------------|
+| `DB_HOST` | Host                                   |
+| `DB_PORT` | Port                                   |
+| `DB_NAME` | Database name (normalmente `defaultdb`) |
+| `DB_USER` | User (normalmente `avnadmin`)          |
+| `DB_PASS` | Password                               |
+
+Sem essas variáveis, o `grava.jsp` usa o MySQL local (`localhost`), como no seu computador.
