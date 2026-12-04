@@ -226,7 +226,7 @@
         <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
 
         <label for="telefone">Seu telefone / WhatsApp *</label>
-        <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required>
+        <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" inputmode="numeric" maxlength="15" minlength="14" pattern="\(\d{2}\) \d{4,5}-\d{4}" title="Digite o DDD + número, ex: (11) 99999-9999" required>
 
         <label for="modelo">Qual modelo de trança você deseja? *</label>
         <select id="modelo" name="modelo" required>
@@ -279,6 +279,19 @@ Contato
 </a>
 </nav>
 </footer>
+
+<script>
+    // Máscara do telefone: aceita só números, no máximo 11 dígitos (DDD + 9 dígitos)
+    document.getElementById('telefone').addEventListener('input', function () {
+        var d = this.value.replace(/\D/g, '').slice(0, 11);
+        var f = d;
+        if (d.length > 10)      f = '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+        else if (d.length > 6)  f = '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+        else if (d.length > 2)  f = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+        else if (d.length > 0)  f = '(' + d;
+        this.value = f;
+    });
+</script>
 
 </body>
 </html>
