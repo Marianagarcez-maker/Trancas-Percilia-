@@ -28,11 +28,21 @@
 
     // Validação no servidor (não confia só no navegador)
     String digitos = telefone.replaceAll("\\D", "");
+    // Se vier com o código do Brasil (+55) na frente, tira
+    if (digitos.length() >= 12 && digitos.startsWith("55")) digitos = digitos.substring(2);
     String erro = null;
     if (nome.isEmpty() || nome.length() > 100)          erro = "Informe seu nome (até 100 caracteres).";
     else if (digitos.length() < 10 || digitos.length() > 11) erro = "Telefone inválido. Use DDD + número, ex: (11) 99999-9999.";
     else if (modelo.isEmpty() || modelo.length() > 50)  erro = "Escolha um modelo de trança.";
     else if (obs.length() > 500)                        erro = "As observações podem ter no máximo 500 caracteres.";
+
+    // Grava o telefone sempre no mesmo formato: (11) 99999-9999 ou (11) 3333-4444
+    if (erro == null) {
+        String ddd = digitos.substring(0, 2);
+        String num = digitos.substring(2);
+        int meio = num.length() - 4;
+        telefone = "(" + ddd + ") " + num.substring(0, meio) + "-" + num.substring(meio);
+    }
 
     boolean gravou = false;
     if (erro == null) {

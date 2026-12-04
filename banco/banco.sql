@@ -12,7 +12,7 @@ USE trancas_percilia;
 CREATE TABLE IF NOT EXISTS interesses (
     id          INT AUTO_INCREMENT PRIMARY KEY,
     nome        VARCHAR(100) NOT NULL,
-    telefone    VARCHAR(15)  NOT NULL,   -- formato (11) 99999-9999
+    telefone    VARCHAR(20)  NOT NULL,   -- formato (11) 99999-9999
     modelo      VARCHAR(50)  NOT NULL,
     obs         VARCHAR(500),
     data_envio  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
