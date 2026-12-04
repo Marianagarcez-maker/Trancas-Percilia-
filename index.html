@@ -223,7 +223,7 @@
     <form class="form-caixa" action="grava.jsp" method="post">
 
         <label for="nome">Seu nome completo *</label>
-        <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+        <input type="text" id="nome" name="nome" placeholder="Digite seu nome" maxlength="100" required>
 
         <label for="telefone">Seu telefone / WhatsApp *</label>
         <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" inputmode="numeric" maxlength="15" minlength="14" pattern="\(\d{2}\) \d{4,5}-\d{4}" title="Digite o DDD + número, ex: (11) 99999-9999" required>
@@ -243,11 +243,11 @@
         </select>
 
         <label for="obs">Observações (opcional)</label>
-        <textarea id="obs" name="obs" rows="3" placeholder="Conte algum detalhe sobre o modelo desejado..."></textarea>
+        <textarea id="obs" name="obs" rows="3" maxlength="500" placeholder="Conte algum detalhe sobre o modelo desejado..."></textarea>
 
         <button type="submit">Enviar interesse</button>
 
-        <small>Este é um protótipo demonstrativo. O formulário ainda não está conectado a um banco de dados.</small>
+        <small>Seus dados são usados apenas para entrarmos em contato.</small>
 
     </form>
 

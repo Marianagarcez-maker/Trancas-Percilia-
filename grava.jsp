@@ -1,0 +1,80 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="java.sql.*" %>
+<%
+    // ===== CONFIGURAÇÃO DO BANCO (ajuste usuário e senha do seu MySQL) =====
+    String url     = "jdbc:mysql://localhost:3306/trancas_percilia?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Sao_Paulo&characterEncoding=UTF-8";
+    String usuario = "root";
+    String senha   = "SUA_SENHA_AQUI";
+    // =======================================================================
+
+    request.setCharacterEncoding("UTF-8");
+
+    // Só aceita envio pelo formulário (POST)
+    if (!"POST".equalsIgnoreCase(request.getMethod())) {
+        response.sendRedirect("index.html#contato");
+        return;
+    }
+
+    String nome     = request.getParameter("nome");
+    String telefone = request.getParameter("telefone");
+    String modelo   = request.getParameter("modelo");
+    String obs      = request.getParameter("obs");
+
+    nome     = (nome == null)     ? "" : nome.trim();
+    telefone = (telefone == null) ? "" : telefone.trim();
+    modelo   = (modelo == null)   ? "" : modelo.trim();
+    obs      = (obs == null)      ? "" : obs.trim();
+
+    // Validação no servidor (não confia só no navegador)
+    String digitos = telefone.replaceAll("\\D", "");
+    String erro = null;
+    if (nome.isEmpty() || nome.length() > 100)          erro = "Informe seu nome (até 100 caracteres).";
+    else if (digitos.length() < 10 || digitos.length() > 11) erro = "Telefone inválido. Use DDD + número, ex: (11) 99999-9999.";
+    else if (modelo.isEmpty() || modelo.length() > 50)  erro = "Escolha um modelo de trança.";
+    else if (obs.length() > 500)                        erro = "As observações podem ter no máximo 500 caracteres.";
+
+    boolean gravou = false;
+    if (erro == null) {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            try (Connection con = DriverManager.getConnection(url, usuario, senha);
+                 PreparedStatement ps = con.prepareStatement(
+                     "INSERT INTO interesses (nome, telefone, modelo, obs) VALUES (?, ?, ?, ?)")) {
+                ps.setString(1, nome);
+                ps.setString(2, telefone);
+                ps.setString(3, modelo);
+                ps.setString(4, obs.isEmpty() ? null : obs);
+                ps.executeUpdate();
+                gravou = true;
+            }
+        } catch (Exception e) {
+            application.log("Erro ao gravar interesse", e);
+            erro = "Não foi possível enviar agora. Tente novamente mais tarde.";
+        }
+    }
+%>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRANÇAS PERCILIA</title>
+    <link rel="stylesheet" href="arquivo.css">
+</head>
+<body>
+    <section class="formulario">
+        <div class="form-lado">
+            <% if (gravou) { %>
+                <span class="form-eyebrow">TUDO CERTO!</span>
+                <h2>Recebemos seu interesse</h2>
+                <p>Obrigada! Em breve entraremos em contato pelo WhatsApp.</p>
+            <% } else { %>
+                <span class="form-eyebrow">OPS!</span>
+                <h2>Algo deu errado</h2>
+                <p><%= erro %></p>
+            <% } %>
+            <p><a href="index.html" class="botao">Voltar ao site</a></p>
+        </div>
+    </section>
+</body>
+</html>
