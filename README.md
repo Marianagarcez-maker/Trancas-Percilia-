@@ -15,7 +15,7 @@ mysql -u root -p < banco/banco.sql
 O script já cria o usuário `trancas` (senha `trancas123`), que é o que o `grava.jsp` usa. Não precisa mexer em nada.
 
 ### 3. Rodar no Tomcat
-1. Baixe o driver **MySQL Connector/J** (`mysql-connector-j-x.x.x.jar`) em https://dev.mysql.com/downloads/connector/j/
+1. O driver do MySQL já vem no projeto, em `WEB-INF/lib/`.
 2. Coloque o projeto numa pasta dentro de `webapps` do Tomcat (ex.: `webapps/trancas`) com esta estrutura:
    ```
    trancas/
@@ -25,7 +25,7 @@ O script já cria o usuário `trancas` (senha `trancas123`), que é o que o `gra
    ├── Imagens/
    └── WEB-INF/
        └── lib/
-           └── mysql-connector-j-x.x.x.jar
+           └── mysql-connector-j-8.4.0.jar
    ```
 3. Inicie o Tomcat e acesse http://localhost:8080/trancas/
 
